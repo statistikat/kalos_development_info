@@ -1,0 +1,21 @@
+# M13 milestone report — the stale-likelihood repair lands; the automatic lane learns its forecast standard errors
+
+M13 (27–28 November 2026) has a core half and a product half. Core: the M9-H §7.2 follow-up — no-candidate estimation results leaking the process's last-computed log-likelihood — ships as a fix. Product: the rkalos re-pin `0cbcb2e` (v0.1.0.9033, core `69f83bed`) publishes `series_forecast_stdev` on the automatic X-13 route, and the persephone3 consumer retires the "standard errors honestly unavailable" pins into presence pins. Ledger entries: kalos `IMPLEMENTATION_STATUS.md` "M13 — Stale-likelihood repair"; persephone3 `IMPLEMENTATION_STATUS.md` "The automatic-lane forecast standard errors go live…".
+
+## Core: the stale-likelihood leak, proven then closed
+
+`SarimaEstimationResult::log_likelihood` carried no default initializer, and both no-retained-candidate returns (`estimate_sarima_fixed` with no surviving candidate; the identically-shaped warm seam in `optimize_sarima_from`) returned without writing the field — an inline comment asserted "log_likelihood stays NaN" while the member was left indeterminate. The original repro driver was lost in the scratch purge and was **re-derived standalone** against HEAD `082e132`: a converged zero_r11 fit (log-likelihood −100.76884498726261, bits `c0593134c19aff22`) followed by the unresolved-diffuse geometry (two observations under 12-step seasonal differencing) reported `initial_unavailable` — and leaked **−100.76884498726261 bit-for-bit**, from the shared NRVO result slot. The fix is the recorded recommendation at both returns: an explicit `unavailable()` (quiet NaN) write; no interface change, the documented convention simply becomes true at the producer. Pinned by `test_estimation_failure_likelihood` (the 98th CTest), which proves the prior fit's value absent and the success path unchanged. Verification: ctest **98/98** in the Release-OpenMP and serial lanes, sanitizer recipe 10/10 with zero ASan/UBSan reports, every pre-existing test value-identical.
+
+## Product: y_ef end to end, pins retired under a quoted ruling
+
+The default `perX13(AirPassengers, "rsa3")` native fit carries `standard_errors$y` — 12 points, `identical()` to the envelope pair, status `"available"` verbatim. Live bridge-domain JVM parity: worst **3.13e-13 abs / 7.90e-15 rel** over the 12 horizons, inside the core's own replay tier (≤1e-12, worst 1.86e-14).
+
+The transition was not smooth and is recorded as such: `capabilities()` was byte-identical across the bump (no advertise bit), so honest-absence pins could not gate old-vs-new and the first qualification pass failed exactly where the slice brief had foreseen — **STOP-AND-REPORT**, and the maintainer's ruling of 2026-11-28 ("**authorize**") approved retiring four test pin sites plus two `tools/verify` pins as presence pins with positive assertions, no tolerance moves. Sites: charts (band `identical()` to points ± 1.96 SE, dygraph range-triple read-back), forecasts (status/identity/length/dates pinned; aggregated SEs stay NULL — aggregation does not fabricate), parity (y availability + 12 points + start date; `i_f` stays honestly `"unavailable"` — P4 not yet landed), and both verify harnesses (the lifecycle step upgraded to a certified band arm). Pre-fix and re-recorded verify transcripts were archived side by side — the pre-fix lifecycle HARD FAILURE is kept as the witness of the semantics move.
+
+## Certified trio, superseded onward
+
+New baselines on the `0cbcb2e`-era backend: native **17 files / 4470 / 0**, Pass A **39 / 6511 / 0**, Pass B **5 / 5790 / 0** — every change additive, movers audit exactly the authorized sites. (Superseded at M14/M15/m25/m26/m28/m31 in sequence; each supersession is recorded with its pointer.) The DESCRIPTION floor/Remotes bump rode the standing rule: pin raises only after the maintainer push makes the ref reachable — the disclosure lived in the ledger, not the metadata.
+
+## M13-P5 follow-through (27db83f, 2026-11-29)
+
+The P5 y_ef attach was later re-landed on the landed automatic calendar (M23): `27db83f` carries the y_ef attach plus the **TrendConstant column correction** to the sparse `UnitRoots.D` reading — closing the pre-9039 attach's dependence on a not-yet-landed calendar.
