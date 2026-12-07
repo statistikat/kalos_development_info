@@ -11,3 +11,6 @@
 
 # Regenerable package artifact (built from rkalos at a pinned core SHA).
 rkalos_*.tar.gz
+
+# Local benchmark inputs, outputs and run history.
+/backend-comparison/
