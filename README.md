@@ -38,6 +38,24 @@ implementation status at the published commit. [M5 report](M5_REPORT.md) · [M5b
   (`tmp_opencode/`, git-ignored: transient build/probe scratch).
 - `m16-cfg-serial.log` — historical configuration log kept as evidence.
 
+## Eurostat archive verification
+
+Run these checks from a workspace containing the frozen Eurostat inputs and
+study tables under `backend-comparison/eurostat/wider-perauto`. Install
+`persephone3`, `rkalos`, `jsonlite`, and `rjd3toolkit`, and select the `rkalos`
+build you want to check through `R_LIBS`.
+
+```sh
+archive=backend-comparison/eurostat/wider-perauto
+Rscript --vanilla "$archive/verify.R"
+Rscript --vanilla "$archive/quarterly-td/rerun.R"
+Rscript --vanilla "$archive/quarterly-td/rsa5c/automatic/verify.R"
+```
+
+GitHub Actions exercises the verifier rules with focused local fixtures.
+The commands above refit the full archived panels, so they require the local
+study files.
+
 ## Conventions
 
 - Numerical decision records live in the code repos (`docs/contracts/`,
