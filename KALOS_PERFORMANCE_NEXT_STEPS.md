@@ -121,6 +121,18 @@ The fastest native batch took **11.20 s at 6 workers**, versus **36.80 s at one 
 
 All **17,082 results** matched the existing sequential R reference byte for byte across the three rounds and six settings. The comparison covered raw and normalized results, warnings, and errors. The C++ Release suite passed all 104 tests with OpenMP, and the batch test also passed with OpenMP disabled.
 
+The public R implementation now runs the same panel through Persephone3.
+On macOS arm64, the portable benchmark on the final GCC 16 build took
+58.35 s sequentially and 28.96 s with six workers (2.01×) using the
+ordinary R launcher and its bundled OpenMP runtime. An LLVM build with
+a matched runtime took 53.71 s and 27.22 s (1.97×). These single-pass
+timings include component construction, normalization and result hashing,
+with one OpenBLAS thread.
+SHA-256 comparisons agreed on all 949 requests, including the 937
+successful raw and normalized fits and the 12 refusals. On a resumed run
+Persephone3 retries failed series and reuses successful fits that are current.
+[Public batch benchmark](backend-comparison/eurostat/open-points/benchmark-public-batch.R)
+
 ### Other parallelization opportunities
 
 **Measure independent whitening columns on wide designs.** The prepared Kalman filter is read-only during column whitening and each worker can use private recurrence state. The team would run on every objective evaluation, so establish a crossover before enabling it. Keep the time recurrence and pivot selection serial. The ordinary X-11 filters already use the scheduler, and forecast covariance steps depend on the preceding state. High-order Lyapunov setup has independent matrix columns and is a lower-priority profiling target. BFGS and LM derivatives share ordered evaluation budgets, rejection records, and mutable workspaces, which makes solver-level threading a separate design change.

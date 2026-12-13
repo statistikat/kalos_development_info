@@ -14,3 +14,10 @@ rkalos_*.tar.gz
 
 # Local benchmark inputs, outputs and run history.
 /backend-comparison/
+/.worktrees/
+/output/
+/tmpobj.Rds
+
+# macOS Finder metadata.
+.DS_Store
+.DS_STORE
