@@ -1,0 +1,8 @@
+"indicator","geo","stock_td_p","country_td_p","full_pass","full_reasons","endpoint_2024_q4","endpoint_2025_q2","passes_all"
+"gdp","CZ",0.0216932915022992,0.0712620340199251,TRUE,"",TRUE,TRUE,TRUE
+"fixed_investment","DE",0.0484016123600819,0.718093622024379,FALSE,"Outlier interventions account for at least 5% of the observation count.",,,FALSE
+"household_consumption","DE",0.00632116401040038,0.345076901093858,FALSE,"Outlier interventions account for at least 5% of the observation count.",,,FALSE
+"gdp","HR",0.038910385723021,0.146082437863064,TRUE,"",TRUE,TRUE,TRUE
+"gdp","IT",0.0103629718116106,0.272585305043943,FALSE,"Outlier interventions account for at least 5% of the observation count.",,,FALSE
+"household_consumption","MT",0.0114804597024673,0.171965957186509,TRUE,"",FALSE,FALSE,FALSE
+"fixed_investment","RO",0.0240653602853096,0.274409341627461,TRUE,"",TRUE,TRUE,TRUE

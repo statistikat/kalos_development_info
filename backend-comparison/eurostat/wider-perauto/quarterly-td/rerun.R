@@ -21,6 +21,17 @@ quarterly_close <- function(actual, expected, tolerance, id, field) {
     id, paste("frozen numeric field differs:", field))
 }
 
+# RSA4 diagnostics predate the near-unit MA forecast correction (GDP, LU).
+# This archive can vary even with the same BLAS. Never accept a change of side
+# at the 5% cutoff, including when a value lies exactly on the cutoff.
+quarterly_compare_td_p <- function(actual, expected, id, field) {
+  quarterly_close(actual, expected, 2e-8, id, field)
+  if (is.na(actual) && is.na(expected) && !is.nan(actual) && !is.nan(expected)) return(invisible(NULL))
+  quarterly_check(all(is.finite(c(actual, expected))) && min(actual, expected) >= 0 &&
+                  max(actual, expected) <= 1 && (actual < 0.05) == (expected < 0.05),
+                  id, paste(field, "invalid or 5% decision changed"))
+}
+
 # This gate compares the diagnostic-only lane with the no-fallback archive.
 # The older archive predated quarterly TD diagnostics. Only that reason may
 # be replaced, and its replacement must follow the actual 5% decision.
@@ -52,14 +63,14 @@ verify_quarterly_diagnostic <- function(archived, frozen, actual, attempts, id) 
   # provider-dependent archived statistics separately from the Java oracle.
   quarterly_close(actual$residual_td_statistic, frozen$residual_td_statistic,
                   1e-7 * (1 + abs(frozen$residual_td_statistic)), id, "residual TD statistic")
-  quarterly_close(actual$residual_td_p, frozen$residual_td_p, 2e-8, id, "residual TD p-value")
+  quarterly_compare_td_p(actual$residual_td_p, frozen$residual_td_p, id, "residual TD p-value")
 }
 
 verify_quarterly_policy <- function(frozen, actual, baseline_fit, returned_fit, direct_fit, id) {
   quarterly_equal_fields(actual, frozen,
     c("status", "attempted", "full_pass", "full_reasons", "earlier_fits",
       "selected_fallback", "returned_template", "reasons"), id)
-  quarterly_close(actual$rsa5c_td_p, frozen$rsa5c_td_p, 2e-8, id, "RSA5c TD p-value")
+  quarterly_compare_td_p(actual$rsa5c_td_p, frozen$rsa5c_td_p, id, "RSA5c TD p-value")
   if (nzchar(actual$selected_fallback)) {
     fields <- c("adjusted", "forecasts", "params")
     quarterly_check(identical(actual$selected_fallback, "x13_rsa5c") &&
@@ -105,6 +116,8 @@ quarterly_compare_java <- function(input, fit, id) {
     quarterly_check(identical(tsp(component), tsp(input)), id, "invalid TD diagnostic domain")
     java <- rjd3toolkit::td_f(component, model = "R011")
     native <- raw$diagnostics[[field]]
+    quarterly_check(all(is.finite(c(native$value, native$pvalue, java$value, java$pvalue))),
+                    id, paste(table, "non-finite diagnostic"))
     quarterly_close(native$value, java$value, 2e-8 * (1 + java$value), id, table)
     quarterly_close(native$pvalue, java$pvalue, 2e-8, id, paste(table, "p-value"))
     quarterly_check(identical(native$pvalue < 0.05, java$pvalue < 0.05),
@@ -238,6 +251,7 @@ verify_quarterly <- function(directory, check_baseline = FALSE, output = NULL) {
   evidence <- lapply(c("diagnostic", "policy", "java"), function(field) {
     do.call(rbind, lapply(cases, `[[`, field))
   })
+  names(evidence) <- c("diagnostic", "policy", "java")
   stopifnot(nrow(evidence[[1L]]) == 108L, nrow(evidence[[2L]]) == 108L, nrow(evidence[[3L]]) == 156L)
   if (!is.null(output)) {
     dir.create(output, recursive = TRUE, showWarnings = FALSE)

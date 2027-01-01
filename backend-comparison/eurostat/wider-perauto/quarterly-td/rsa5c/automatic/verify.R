@@ -18,6 +18,7 @@ source(file.path(here, "p-value.R"), local = TRUE)
 core <- rkalos::core_version()
 trial <- dirname(here)
 prior <- dirname(trial)
+source(file.path(prior, "rerun.R"), local = TRUE)
 read <- function(dir, file) read.csv(file.path(dir, file), stringsAsFactors = FALSE)
 frozen <- read(prior, "decisions.csv")
 targets <- read(trial, "decisions.csv")
@@ -56,8 +57,8 @@ verify <- function(i) {
         identical(base$screen$decision, old$screen) && !length(base$fallback$attempts),
         "baseline no longer reproduces the previous quarterly run")
   if (!is.null(base$fit)) {
-    check(same_archived_td_p(base$diagnostics$engine$td_sa_all$pvalue, old$residual_td_p, core),
-          "baseline residual TD p-value differs")
+    quarterly_compare_td_p(base$diagnostics$engine$td_sa_all$pvalue, old$residual_td_p,
+                           id, "baseline residual TD p-value")
   }
   audit <- result$fallback
   row$status <- result$status
