@@ -1,0 +1,4 @@
+indicator,title,dataset,unit,frequency,calendar,url,file
+retail,"Retail trade volume, except motor vehicles and motorcycles",sts_trtu_m,"Index, 2021=100",M,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_trtu_m?lang=en&freq=M&indic_bt=VOL_SLS&nace_r2=G47&s_adj=NSA&unit=I21&sinceTimePeriod=2011-01&untilTimePeriod=2025-12,retail.json
+construction,Production volume in construction,sts_copr_m,"Index, 2021=100",M,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_copr_m?lang=en&freq=M&indic_bt=PRD&nace_r2=F&s_adj=NSA&unit=I21&sinceTimePeriod=2011-01&untilTimePeriod=2025-12,construction.json
+tourism,"Nights spent at tourist accommodation establishments, residents and non-residents",tour_occ_nim,Number of nights,M,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?lang=en&freq=M&c_resid=TOTAL&nace_r2=I551-I553&unit=NR&sinceTimePeriod=2011-01&untilTimePeriod=2025-12,tourism.json

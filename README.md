@@ -40,21 +40,18 @@ implementation status at the published commit. [M5 report](M5_REPORT.md) · [M5b
 
 ## Eurostat archive verification
 
-Run these checks from a workspace containing the frozen Eurostat inputs and
-study tables under `backend-comparison/eurostat/wider-perauto`. Install
-`persephone3`, `rkalos`, `jsonlite`, and `rjd3toolkit`, and select the `rkalos`
-build you want to check through `R_LIBS`.
+The [verification guide](backend-comparison/eurostat/wider-perauto/VERIFICATION.md)
+describes the included Eurostat inputs, quarterly fallback policies and
+current and historical national-calendar checks. From a clean checkout, run
+the base R tests with
 
 ```sh
-archive=backend-comparison/eurostat/wider-perauto
-Rscript --vanilla "$archive/verify.R"
-Rscript --vanilla "$archive/quarterly-td/rerun.R"
-Rscript --vanilla "$archive/quarterly-td/rsa5c/automatic/verify.R"
+Rscript --vanilla backend-comparison/eurostat/wider-perauto/check-verifiers.R
 ```
 
-GitHub Actions exercises the verifier rules with focused local fixtures.
-The commands above refit the full archived panels, so they require the local
-study files.
+The full replays also need the native packages, jsonlite and JDemetra+
+reference packages. GitHub Actions checks the frozen files and runs the
+base R tests, including cases that must fail when a decision changes.
 
 ## Conventions
 

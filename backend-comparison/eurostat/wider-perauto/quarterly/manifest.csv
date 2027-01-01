@@ -1,0 +1,5 @@
+indicator,title,dataset,unit,frequency,calendar,url,file
+gdp,Gross domestic product at market prices,namq_10_gdp,CLV20_MEUR,Q,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&freq=Q&unit=CLV20_MEUR&s_adj=NSA&na_item=B1GQ&sinceTimePeriod=2011-Q1&untilTimePeriod=2025-Q4,gdp.json
+household_consumption,Household and NPISH final consumption expenditure,namq_10_gdp,CLV20_MEUR,Q,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&freq=Q&unit=CLV20_MEUR&s_adj=NSA&na_item=P31_S14_S15&sinceTimePeriod=2011-Q1&untilTimePeriod=2025-Q4,household_consumption.json
+fixed_investment,Gross fixed capital formation,namq_10_gdp,CLV20_MEUR,Q,test,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&freq=Q&unit=CLV20_MEUR&s_adj=NSA&na_item=P51G&sinceTimePeriod=2011-Q1&untilTimePeriod=2025-Q4,fixed_investment.json
+house_prices,"House price index, all dwellings",prc_hpi_q,I15_Q,Q,none,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&freq=Q&unit=I15_Q&purchase=TOTAL&sinceTimePeriod=2011-Q1&untilTimePeriod=2025-Q4,house_prices.json

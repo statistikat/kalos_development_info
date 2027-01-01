@@ -1,0 +1,4 @@
+# The published input and result fixtures are checked byte for byte.
+*.csv -text
+*.json -text
+monthly/manifest.csv whitespace=cr-at-eol

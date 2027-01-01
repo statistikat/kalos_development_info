@@ -1,18 +1,23 @@
-# A clean checkout contains only the verifier code. The full Eurostat inputs
-# and fits are exercised by the archived replays, separately from this check.
+# CI exercises the actual frozen inputs and verifier rules using only base R.
+# The separate replays additionally need installed native and reference engines.
 script <- grep("^--file=", commandArgs(), value = TRUE)
 stopifnot(length(script) == 1L)
 here <- dirname(normalizePath(sub("^--file=", "", script), mustWork = TRUE))
 quarterly <- file.path(here, "quarterly-td", "rerun.R")
 automatic <- file.path(here, "quarterly-td", "rsa5c", "automatic")
 pvalue <- file.path(automatic, "p-value.R")
+rsa <- dirname(automatic)
+country <- file.path(rsa, "country-td")
 for (path in c(file.path(here, "verify.R"), quarterly,
+               file.path(dirname(quarterly), "verify-reference.R"),
+               file.path(rsa, "verify.R"), file.path(country, "verify.R"),
                file.path(automatic, "verify.R"), pvalue)) {
   invisible(parse(file = path))
 }
 gate <- new.env()
 sys.source(quarterly, envir = gate)
 sys.source(pvalue, envir = gate)
+sys.source(file.path(country, "checks.R"), envir = gate)
 
 expect_error <- function(expr) {
   stopifnot(inherits(tryCatch({ force(expr); NULL }, error = identity), "error"))
@@ -75,6 +80,12 @@ expect_error(check_diagnostic(old, diagnostic, modifyList(diagnostic, list(statu
   character(), "fixture/XX"))
 wrong_p <- modifyList(diagnostic, list(residual_td_p = 0.9))
 expect_error(check_diagnostic(old, wrong_p, wrong_p, character(), "fixture/XX"))
+check_p <- gate$quarterly_compare_td_p
+check_p(0.0774957750922899, 0.0774957759241035, "gdp/LU", "p")
+expect_error(check_p(0.05 - 1e-12, 0.05, "fixture/XX", "p"))
+expect_error(check_p(0.6 + 3e-8, 0.6, "fixture/XX", "p"))
+expect_error(check_p(NaN, NaN, "fixture/XX", "p"))
+expect_error(check_p(NA_real_, 0.2, "fixture/XX", "p"))
 cat("Quarterly diagnostic-only replay checks passed.\n")
 
 selected <- list(status = "adjusted", attempted = "x13_rsa5c",
@@ -111,3 +122,37 @@ check_endpoints(input, periods, full_fit, endpoint, endpoint, "fixture/XX")
 wrong_endpoint <- transform(endpoint, revision_pp = -4)
 expect_error(check_endpoints(input, periods, full_fit, wrong_endpoint, wrong_endpoint, "fixture/XX"))
 cat("Quarterly independent endpoint replay checks passed.\n")
+
+# The old release screen accepted Croatian GDP and ran both Malta endpoints.
+# Joint estimation rejects the Croatian second endpoint and the Malta full fit.
+frozen <- read.csv(file.path(country, "fits.csv"))
+past <- gate$country_expected(frozen, historical = TRUE)
+now <- gate$country_expected(frozen)
+hr <- with(frozen, geo == "HR" & end_period == "2025-Q2")
+mt <- with(frozen, geo == "MT" & end_period == "2025-Q4")
+stopifnot(sum(hr) == 1L, sum(mt) == 1L, past$endpoint_pass[hr], !now$endpoint_pass[hr],
+          past$quality_pass[mt], !now$quality_pass[mt],
+          identical(now$probe, frozen$geo == "MT" & !mt),
+          sum(now$quality_pass != past$quality_pass) == 2L)
+gate$country_check_decisions(now, now)
+expect_error(gate$country_check_decisions(past, now))
+expect_error(gate$country_check_decisions(transform(now, probe = FALSE), now))
+expect_error(gate$country_check_decisions(transform(now, endpoint_pass = past$endpoint_pass), now))
+expect_error(gate$country_expected(frozen[-1L, ]))
+expect_error(gate$country_expected(rbind(frozen[-1L, ], frozen[2L, ])))
+
+comparison <- list(sa = ts(c(1, 2, 3), frequency = 4), reasons = now$quality_reasons[hr],
+                   model = list(log = TRUE, orders = c(0, 1, 0, 0, 1, 1)),
+                   terms = 6L, td = 0.11742709, lb = 0.04621661)
+compare_fit <- gate$country_compare_fit
+compare_fit(comparison, modifyList(comparison, list(td = comparison$td + 3e-8)))
+expect_error(compare_fit(comparison, modifyList(comparison, list(terms = 5L))))
+expect_error(compare_fit(comparison, modifyList(comparison, list(terms = NULL))))
+expect_error(compare_fit(comparison, modifyList(comparison, list(model = list(log = FALSE)))))
+expect_error(compare_fit(comparison, modifyList(comparison, list(reasons = ""))))
+expect_error(compare_fit(comparison, modifyList(comparison, list(sa = comparison$sa + 1e-4))))
+expect_error(compare_fit(modifyList(comparison, list(lb = 0.05 - 1e-12)),
+                         modifyList(comparison, list(lb = 0.05))))
+expect_error(compare_fit(modifyList(comparison, list(td = 0.05 - 1e-12)),
+                         modifyList(comparison, list(td = 0.05))))
+cat("National-calendar history, eligibility and independent-fit checks passed.\n")

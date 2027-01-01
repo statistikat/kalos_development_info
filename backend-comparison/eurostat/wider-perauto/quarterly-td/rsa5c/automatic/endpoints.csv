@@ -1,0 +1,7 @@
+"indicator","geo","end","status","reasons","growth_then","growth_final","revision_pp","same_sign","accepted"
+"fixed_investment","FI","2024-Q4","adjusted","",1.98038044596339,1.06111743380988,-0.919263012153514,TRUE,TRUE
+"fixed_investment","FI","2025-Q2","adjusted","",3.32663706571354,3.86235729062123,0.535720224907684,TRUE,TRUE
+"fixed_investment","FR","2024-Q4","review","Outlier interventions account for at least 5% of the observation count.",-0.241309827681027,-0.22589722154452,0.0154126061365063,TRUE,FALSE
+"fixed_investment","FR","2025-Q2","adjusted","",-0.667393356500104,-0.481113193507635,0.186280162992469,TRUE,TRUE
+"fixed_investment","HU","2024-Q4","adjusted","Endpoint growth changed sign.",0.785042767540128,-0.144985243579239,-0.930028011119367,FALSE,FALSE
+"fixed_investment","HU","2025-Q2","adjusted","",-3.42613864672202,-3.17152574621485,0.25461290050717,TRUE,TRUE

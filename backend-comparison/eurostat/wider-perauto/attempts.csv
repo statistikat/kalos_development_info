@@ -1,0 +1,54 @@
+"indicator","geo","candidate","method","template","full_sample_pass","full_sample_reasons","endpoints_checked","accepted"
+"retail","AT","x13_rsa5c","x13","rsa5c",FALSE,"Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","AT","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","AT","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The adjustment produces negative levels from nonnegative observations.",0,FALSE
+"construction","BE","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The Ljung-Box test detects residual autocorrelation.",0,FALSE
+"retail","BE","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","BE","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The adjustment produces negative levels from nonnegative observations.",0,FALSE
+"construction","BG","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","CY","x13_rsa5c","x13","rsa5c",TRUE,"",2,FALSE
+"retail","CY","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","CY","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The Ljung-Box test detects residual autocorrelation. | The adjustment produces negative levels from nonnegative observations. | SEATS modified the preprocessing model for decomposition.",0,FALSE
+"retail","CZ","x13_rsa5c","x13","rsa5c",FALSE,"Seasonality remains in the adjusted series.",0,FALSE
+"retail","CZ","tramoseats_rsa4","tramoseats","rsa4",TRUE,"",2,FALSE
+"tourism","CZ","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","DE","x13_rsa5c","x13","rsa5c",TRUE,"",2,FALSE
+"retail","DE","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","DE","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | The Ljung-Box test detects residual autocorrelation. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"construction","DK","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"retail","DK","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","DK","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","EL","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"retail","ES","x13_rsa5c","x13","rsa5c",TRUE,"",2,FALSE
+"retail","ES","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","ES","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The Ljung-Box test detects residual autocorrelation. | The adjustment produces negative levels from nonnegative observations. | SEATS modified the preprocessing model for decomposition.",0,FALSE
+"construction","FI","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The Ljung-Box test detects residual autocorrelation.",0,FALSE
+"retail","FI","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","FI","x13_rsa5c","x13","rsa5c",FALSE,"Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"tourism","FI","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Trading-day effects remain in the adjusted series.",0,FALSE
+"construction","FR","x13_rsa5c","x13","rsa5c",TRUE,"",2,FALSE
+"construction","FR","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"retail","FR","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","FR","x13_rsa5c","x13","rsa5c",FALSE,"Seasonality remains in the adjusted series. | Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","FR","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","HU","tramoseats_rsa4","tramoseats","rsa4",TRUE,"",2,FALSE
+"retail","IT","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","IT","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Outlier interventions account for at least 5% of the observation count. | The adjustment produces negative levels from nonnegative observations.",0,FALSE
+"construction","LU","x13_rsa5c","x13","rsa5c",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"construction","LU","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"retail","LU","x13_rsa5c","x13","rsa5c",FALSE,"Trading-day effects remain in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","LU","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"tourism","LU","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | The adjustment produces negative levels from nonnegative observations.",0,FALSE
+"retail","LV","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","MT","tramoseats_rsa4","tramoseats","rsa4",FALSE,"An outlier near the end of the series needs interpretation. | The adjustment produces negative levels from nonnegative observations.",0,FALSE
+"retail","NL","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","NL","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | The Ljung-Box test detects residual autocorrelation. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","PL","x13_rsa5c","x13","rsa5c",FALSE,"Seasonality remains in the adjusted series.",0,FALSE
+"retail","PL","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","PL","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"retail","PT","x13_rsa5c","x13","rsa5c",TRUE,"",2,TRUE
+"tourism","PT","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Seasonality remains in the adjusted series. | Outlier interventions account for at least 5% of the observation count.",0,FALSE
+"construction","SE","tramoseats_rsa4","tramoseats","rsa4",FALSE,"The Ljung-Box test detects residual autocorrelation. | SEATS modified the preprocessing model for decomposition.",0,FALSE
+"retail","SI","x13_rsa5c","x13","rsa5c",FALSE,"Seasonality remains in the adjusted series.",0,FALSE
+"retail","SI","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Trading-day effects remain in the adjusted series.",0,FALSE
+"tourism","SK","tramoseats_rsa4","tramoseats","rsa4",FALSE,"Outlier interventions account for at least 5% of the observation count.",0,FALSE
